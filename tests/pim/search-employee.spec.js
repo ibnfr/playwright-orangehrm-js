@@ -2,15 +2,32 @@
 const { test, expect } = require('@playwright/test');
 const { LoginPage } = require('../../pages/LoginPage');
 const { PimPage } = require('../../pages/PimPage');
+const { buildEmployee } = require('../helpers/employee-data');
 
 const VALID = {
   username: process.env.ADMIN_USERNAME ?? 'Admin',
   password: process.env.ADMIN_PASSWORD ?? 'admin123',
 };
 
-// Data seed bawaan OrangeHRM demo, tidak dibuat oleh test ini
-const EXISTING_NAME = 'John';
 const NON_EXISTING_NAME = 'ZZZTidakAda';
+
+let employee;
+
+// Test data disiapkan sendiri agar tidak bergantung pada isi
+// database demo yang bisa berubah atau di-reset sewaktu-waktu
+test.beforeAll(async ({ browser }) => {
+  const page = await browser.newPage();
+  const loginPage = new LoginPage(page);
+  const pimPage = new PimPage(page);
+
+  await loginPage.loginAs(VALID);
+  await page.getByRole('heading', { name: 'Dashboard' }).waitFor({ state: 'visible' });
+
+  employee = buildEmployee();
+  await pimPage.createEmployee(employee.firstName, employee.lastName);
+
+  await page.close();
+});
 
 test.describe('TS-UI-PIM-003 — Pencarian dan filter data employee', () => {
   let pimPage;
@@ -25,10 +42,10 @@ test.describe('TS-UI-PIM-003 — Pencarian dan filter data employee', () => {
   });
 
   test('TC-UI-PIM-003-1 — mencari employee dengan nama parsial', async () => {
-    await pimPage.searchByName(EXISTING_NAME);
+    await pimPage.searchByName(employee.firstName);
 
     await expect(pimPage.resultRows.first()).toBeVisible();
-    await expect(pimPage.resultRows.first()).toContainText(EXISTING_NAME);
+    await expect(pimPage.resultRows.first()).toContainText(employee.firstName);
     await expect(pimPage.noRecordsMessage).toBeHidden();
   });
 
@@ -40,8 +57,8 @@ test.describe('TS-UI-PIM-003 — Pencarian dan filter data employee', () => {
   });
 
   test('TC-UI-PIM-003-4 — mereset filter pencarian', async () => {
-    await pimPage.searchByName(EXISTING_NAME);
-    await expect(pimPage.resultRows.first()).toBeVisible();
+    await pimPage.searchByName(employee.firstName);
+    await expect(pimPage.resultRows).toHaveCount(1);
 
     const filteredCount = await pimPage.getResultCount();
 

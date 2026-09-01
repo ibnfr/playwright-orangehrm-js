@@ -36,6 +36,15 @@ class PimPage {
     await this.saveButton.waitFor({ state: 'visible' });
   }
 
+    async createEmployee(firstName, lastName) {
+    await this.gotoAddEmployee();
+    await this.firstNameInput.fill(firstName);
+    await this.lastNameInput.fill(lastName);
+    await this.saveButton.click();
+    // Simpan berhasil bila diarahkan ke halaman detail employee
+    await this.page.waitForURL(/viewPersonalDetails/);
+  }
+
   async gotoEmployeeList() {
     await this.page.goto('/web/index.php/pim/viewEmployeeList');
     await this.searchButton.waitFor({ state: 'visible' });
