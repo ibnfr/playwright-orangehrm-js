@@ -27,8 +27,8 @@ test.describe('TS-UI-AUTH-001 — Login ke aplikasi OrangeHRM', () => {
   test('TC-UI-AUTH-001-2 — login dengan password tidak sesuai', async ({ page }) => {
     await loginPage.login(VALID.username, 'salahpassword');
 
-    await expect(loginPage.errorAlert).toHaveText(INVALID_CREDENTIALS_MESSAGE);
     await expect(page).toHaveURL(/auth\/login/);
+    await expect(loginPage.errorAlert).toHaveText(INVALID_CREDENTIALS_MESSAGE);
   });
 
   test('TC-UI-AUTH-001-3 — login dengan username tidak terdaftar', async ({ page }) => {
