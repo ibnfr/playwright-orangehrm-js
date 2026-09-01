@@ -1,3 +1,5 @@
+![Playwright Tests](https://github.com/ibnfr/playwright-orangehrm-js/actions/workflows/playwright.yml/badge.svg)
+
 # Playwright OrangeHRM — UI Automation (JavaScript)
 
 Automated UI tests for [OrangeHRM Open Source Demo](https://opensource-demo.orangehrmlive.com),
