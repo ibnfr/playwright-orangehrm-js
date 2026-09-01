@@ -1,4 +1,4 @@
-// pages/PimPage.js
+const { expect } = require('@playwright/test');
 
 class PimPage {
   constructor(page) {
@@ -36,13 +36,15 @@ class PimPage {
     await this.saveButton.waitFor({ state: 'visible' });
   }
 
-    async createEmployee(firstName, lastName) {
+  async createEmployee(firstName, lastName) {
     await this.gotoAddEmployee();
     await this.firstNameInput.fill(firstName);
     await this.lastNameInput.fill(lastName);
     await this.saveButton.click();
-    // Simpan berhasil bila diarahkan ke halaman detail employee
-    await this.page.waitForURL(/viewPersonalDetails/);
+
+    // expect().toHaveURL() hanya mem-polling URL, sedangkan waitForURL
+    // ikut menunggu event "load" yang bisa menggantung di site demo.
+    await expect(this.page).toHaveURL(/viewPersonalDetails/, { timeout: 45000 });
   }
 
   async gotoEmployeeList() {
@@ -53,9 +55,21 @@ class PimPage {
   async searchByName(name) {
     await this.employeeNameInput.fill(name);
 
-    // Dropdown autocomplete dapat menutupi tombol Search,
-    // jadi ditutup lebih dulu dengan Escape
-    await this.page.keyboard.press('Escape');
+    // Pilih dari dropdown bila muncul. Escape tidak dipakai karena
+    // pada komponen autocomplete dapat ikut mengosongkan input.
+    const option = this.autocompleteDropdown.getByRole('option').first();
+    await option.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
+    if (await option.isVisible()) {
+      await option.click();
+    } else {
+      await this.employeeNameInput.blur();
+    }
+
+    // Pastikan nilai tidak hilang sebelum Search ditekan
+    if ((await this.employeeNameInput.inputValue()).trim() === '') {
+      await this.employeeNameInput.fill(name);
+    }
+
     await this.searchButton.click();
   }
 

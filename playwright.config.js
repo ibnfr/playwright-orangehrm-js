@@ -14,7 +14,7 @@ module.exports = defineConfig({
   retries: process.env.CI ? 2 : 1,
 
   // Dibatasi supaya tidak membanjiri instance demo dengan request paralel
-  workers: process.env.CI ? 1 : 2,
+  workers: 1,
 
   reporter: [
     ['html', { open: 'never' }],
@@ -33,8 +33,8 @@ module.exports = defineConfig({
     navigationTimeout: 30_000,
   },
 
-  timeout: 60_000,
-  expect: { timeout: 10_000 },
+  timeout: 60 * 1000,
+  expect: { timeout: 20 * 1000 },
 
   projects: [
     {

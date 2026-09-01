@@ -12,10 +12,12 @@ const VALID = {
 const NON_EXISTING_NAME = 'ZZZTidakAda';
 
 let employee;
+let employeeLain;
 
 // Test data disiapkan sendiri agar tidak bergantung pada isi
 // database demo yang bisa berubah atau di-reset sewaktu-waktu
 test.beforeAll(async ({ browser }) => {
+  test.setTimeout(180000);
   const page = await browser.newPage();
   const loginPage = new LoginPage(page);
   const pimPage = new PimPage(page);
@@ -25,6 +27,9 @@ test.beforeAll(async ({ browser }) => {
 
   employee = buildEmployee();
   await pimPage.createEmployee(employee.firstName, employee.lastName);
+
+  employeeLain = buildEmployee();
+  await pimPage.createEmployee(employeeLain.firstName, employeeLain.lastName);
 
   await page.close();
 });
@@ -60,13 +65,11 @@ test.describe('TS-UI-PIM-003 — Pencarian dan filter data employee', () => {
     await pimPage.searchByName(employee.firstName);
     await expect(pimPage.resultRows).toHaveCount(1);
 
-    const filteredCount = await pimPage.getResultCount();
-
     await pimPage.resetFilter();
 
     await expect(pimPage.employeeNameInput).toHaveValue('');
     await expect
       .poll(() => pimPage.getResultCount())
-      .toBeGreaterThan(filteredCount);
+      .toBeGreaterThanOrEqual(2);
   });
 });

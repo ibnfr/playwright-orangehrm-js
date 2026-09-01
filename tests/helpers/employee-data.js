@@ -5,7 +5,7 @@ function randomSuffix(len = 6) {
   ).join('');
 }
 
-export function buildEmployee() {
+function buildEmployee() {
   const suffix = randomSuffix();
   return {
     firstName: `Qatest${suffix}`,
