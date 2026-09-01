@@ -22,7 +22,7 @@ module.exports = defineConfig({
   ],
 
   use: {
-    baseURL: process.env.BASE_URL,
+    baseURL: process.env.BASE_URL ?? 'https://opensource-demo.orangehrmlive.com',
 
     // Bukti hanya diambil saat dibutuhkan, agar ukuran repo tetap wajar
     screenshot: 'only-on-failure',

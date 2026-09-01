@@ -4,8 +4,8 @@ const { LoginPage } = require('../../pages/LoginPage');
 const { DashboardPage } = require('../../pages/DashboardPage');
 
 const VALID = {
-  username: process.env.ADMIN_USERNAME,
-  password: process.env.ADMIN_PASSWORD,
+  username: process.env.ADMIN_USERNAME ?? 'Admin',
+  password: process.env.ADMIN_PASSWORD ?? 'admin123',
 };
 
 const PROTECTED_URL = '/web/index.php/pim/viewEmployeeList';

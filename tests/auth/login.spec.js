@@ -3,8 +3,8 @@ const { test, expect } = require('@playwright/test');
 const { LoginPage } = require('../../pages/LoginPage');
 
 const VALID = {
-  username: process.env.ADMIN_USERNAME,
-  password: process.env.ADMIN_PASSWORD,
+  username: process.env.ADMIN_USERNAME ?? 'Admin',
+  password: process.env.ADMIN_PASSWORD ?? 'admin123',
 };
 
 const INVALID_CREDENTIALS_MESSAGE = 'Invalid credentials';

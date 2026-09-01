@@ -4,8 +4,8 @@ const { LoginPage } = require('../../pages/LoginPage');
 const { PimPage } = require('../../pages/PimPage');
 
 const VALID = {
-  username: process.env.ADMIN_USERNAME,
-  password: process.env.ADMIN_PASSWORD,
+  username: process.env.ADMIN_USERNAME ?? 'Admin',
+  password: process.env.ADMIN_PASSWORD ?? 'admin123',
 };
 
 test.describe('TS-UI-PIM-001 — Penambahan data employee baru', () => {

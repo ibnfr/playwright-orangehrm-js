@@ -4,8 +4,8 @@ const { LoginPage } = require('../../pages/LoginPage');
 const { PimPage } = require('../../pages/PimPage');
 
 const VALID = {
-  username: process.env.ADMIN_USERNAME,
-  password: process.env.ADMIN_PASSWORD,
+  username: process.env.ADMIN_USERNAME ?? 'Admin',
+  password: process.env.ADMIN_PASSWORD ?? 'admin123',
 };
 
 // Data seed bawaan OrangeHRM demo, tidak dibuat oleh test ini
